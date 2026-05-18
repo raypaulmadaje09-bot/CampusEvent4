@@ -244,8 +244,9 @@ app.post('/api/audit', async (req, res) => {
   }
 });
 
-// For any other request, send back index.html from dist
-app.get('*', (req, res) => {
+// ✅ FIXED: Replaced app.get('*') with app.use() fallback
+// This avoids the path-to-regexp v8+ breaking change in Express 5
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
